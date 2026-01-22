@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Astro Abhishek – Premium Scratch</title>
+<style>
+body{margin:0;padding:0;font-family:Arial,Helvetica,sans-serif;background:#1a0f00;display:flex;justify-content:center;align-items:center;height:100vh}
+.card{width:92%;max-width:420px;background:#000;border-radius:20px;overflow:hidden;position:relative;box-shadow:0 10px 25px rgba(0,0,0,.6)}
+.header{position:absolute;top:10px;left:0;right:0;text-align:center;color:#ffd700;font-weight:700;font-size:20px;text-shadow:0 2px 4px rgba(0,0,0,.6)}
+.image{height:260px;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at center,#ffdf6b,#c78b00);color:#3b2200;font-weight:700}
+.content{background:#fff;padding:16px;line-height:1.6;font-size:15px}
+.mantra{display:block;font-size:18px;color:#b71c1c;margin:8px 0}
+.footer{background:linear-gradient(90deg,#a67c00,#ffd700,#a67c00);color:#3b2200;text-align:center;padding:10px;font-weight:700}
+canvas{position:absolute;top:0;left:0}
+</style>
+</head>
+<body>
+<div class="card" id="card">
+  <div class="header">Astro Abhishek</div>
+  <div class="image">🌞 Surya Bhagwan Image Area 🌞</div>
+  <div class="content">
+राधे राधे 🙏<br><br>
+आपको सुबह 6 से 8 बजे के बीच सूर्य भगवान को तांबे के लोटे से जल अर्पित करना है।
+उसमें थोड़ा सा कुमकुम डालें और सूर्य भगवान का मंत्र 11 बार जप करें:<br>
+<b class="mantra">ॐ श्रीं सूर्याय नमः</b><br><br>
+ध्यान रखें कि जल पेड़ों की जड़ों में गिरे। यदि जल पैरों पर गिरता है, तो इसे दोष माना जाता है।<br><br>
+नियमित रूप से यह साधना करने पर, आप एक महीने के भीतर अपने जीवन में सकारात्मक बदलाव अनुभव करेंगे।
+</div>
+  <div class="footer">By Astro Abhishek | 📞 9783130125 | 9587319152</div>
+  <canvas id="scratch"></canvas>
+</div>
+
+<script>
+const canvas=document.getElementById('scratch');
+const card=document.getElementById('card');
+const ctx=canvas.getContext('2d');
+
+function resize(){
+  canvas.width=card.offsetWidth;
+  canvas.height=card.offsetHeight;
+  ctx.fillStyle='#bdbdbd';
+  ctx.fillRect(0,0,canvas.width,canvas.height);
+  ctx.fillStyle='#000';
+  ctx.font='20px Arial';
+  ctx.textAlign='center';
+  ctx.fillText('यहाँ स्क्रैच करें',canvas.width/2,canvas.height/2);
+}
+resize();
+window.addEventListener('resize',resize);
+
+let drawing=false;
+function getPos(e){
+  const r=canvas.getBoundingClientRect();
+  if(e.touches) return {x:e.touches[0].clientX-r.left,y:e.touches[0].clientY-r.top};
+  return {x:e.clientX-r.left,y:e.clientY-r.top};
+}
+function scratch(e){
+  if(!drawing) return;
+  const p=getPos(e);
+  ctx.globalCompositeOperation='destination-out';
+  ctx.beginPath();
+  ctx.arc(p.x,p.y,22,0,Math.PI*2);
+  ctx.fill();
+}
+canvas.addEventListener('mousedown',()=>drawing=true);
+canvas.addEventListener('mouseup',()=>drawing=false);
+canvas.addEventListener('mousemove',scratch);
+canvas.addEventListener('touchstart',()=>drawing=true);
+canvas.addEventListener('touchend',()=>drawing=false);
+canvas.addEventListener('touchmove',scratch);
+</script>
+</body>
+</html>
